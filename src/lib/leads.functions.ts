@@ -11,7 +11,7 @@ const leadSchema = z.object({
 });
 
 export const submitDemoLead = createServerFn({ method: "POST" })
-  .inputValidator((input: unknown) => leadSchema.parse(input))
+  .validator((input: unknown) => leadSchema.parse(input))
   .handler(async ({ data }) => {
     // Persist real lead to store
     const { addRealLead } = await import("./server-store");

@@ -26,6 +26,12 @@ function SocialIcon({ name, className }: { name: typeof socials[number]["icon"];
   }
 }
 
+const products: { label: string; to?: string; href?: string }[] = [
+  { label: "Zambic", href: "https://zambic.com" },
+  { label: "Ropimo", href: "https://ropimo.vercel.app" },
+  { label: "Our products", to: "/products" },
+];
+
 const studio = [
   { label: "How we work", to: "/how-we-work" },
   { label: "Our process", to: "/process" },
@@ -77,8 +83,8 @@ export function Footer() {
         </div>
 
         {/* Nav grid */}
-        <div className="container-edge py-20 md:py-24 grid grid-cols-2 md:grid-cols-12 gap-y-12 gap-x-8">
-          <div className="col-span-2 md:col-span-4">
+        <div className="container-edge py-20 md:py-24 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-12 gap-y-12 gap-x-6 lg:gap-x-8">
+          <div className="col-span-2 sm:col-span-3 lg:col-span-3">
             <img src={logoWhite} alt="BRNND" className="h-9 w-auto mb-8" />
             <p className="text-sm text-foreground/65 leading-relaxed max-w-xs">
               Brand transformation partner for ambitious founders. Strategy, identity, digital and growth — built as one system.
@@ -90,11 +96,12 @@ export function Footer() {
             </div>
           </div>
 
+          <FooterCol title="Products" items={products} />
           <FooterCol title="The Studio" items={studio} />
           <FooterCol title="Outcomes" items={outcomes} />
           <FooterCol title="Main" items={main} />
 
-          <div className="col-span-2 md:col-span-2">
+          <div className="col-span-2 sm:col-span-2 lg:col-span-2">
             <p className="font-mono text-[10px] tracking-[0.28em] uppercase text-foreground/55 mb-5">
               Follow
             </p>
@@ -134,21 +141,35 @@ export function Footer() {
   );
 }
 
-function FooterCol({ title, items }: { title: string; items: { label: string; to: string }[] }) {
+function FooterCol({ title, items }: { title: string; items: { label: string; to?: string; href?: string }[] }) {
   return (
-    <div className="col-span-1 md:col-span-2">
+    <div className="col-span-1 lg:col-span-2">
       <p className="font-mono text-[10px] tracking-[0.28em] uppercase text-foreground/55 mb-5">
         {title}
       </p>
       <ul className="space-y-3 text-sm">
         {items.map((it) => (
-          <li key={it.to}>
-            <Link
-              to={it.to}
-              className="text-foreground/80 hover:text-accent transition-colors"
-            >
-              {it.label}
-            </Link>
+          <li key={it.label}>
+            {it.href ? (
+              <a
+                href={it.href}
+                target="_blank"
+                rel="noreferrer noopener"
+                className="inline-flex items-center gap-1 text-foreground/80 hover:text-accent transition-colors group"
+              >
+                <span>{it.label}</span>
+                <span className="text-[10px] opacity-50 group-hover:opacity-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all">
+                  ↗
+                </span>
+              </a>
+            ) : (
+              <Link
+                to={it.to || "/"}
+                className="text-foreground/80 hover:text-accent transition-colors"
+              >
+                {it.label}
+              </Link>
+            )}
           </li>
         ))}
       </ul>

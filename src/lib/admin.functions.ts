@@ -38,7 +38,7 @@ const invoiceEmailSchema = z.object({
 });
 
 export const sendInvoiceEmailFn = createServerFn({ method: "POST" })
-  .inputValidator((input: unknown) => invoiceEmailSchema.parse(input))
+  .validator((input: unknown) => invoiceEmailSchema.parse(input))
   .handler(async ({ data }) => {
     const resendKey = process.env.RESEND_API_KEY;
     const senderEmail = process.env.RESEND_SENDER || "hello@brnnd.com";
@@ -301,7 +301,7 @@ export const sendInvoiceEmailFn = createServerFn({ method: "POST" })
   });
 
 export const sendTestEmailFn = createServerFn({ method: "POST" })
-  .inputValidator((input: unknown) =>
+  .validator((input: unknown) =>
     z.object({ targetEmail: z.string().email().optional() }).parse(input)
   )
   .handler(async ({ data }) => {
@@ -349,7 +349,7 @@ const loginSchema = z.object({
 });
 
 export const loginAdminFn = createServerFn({ method: "POST" })
-  .inputValidator((input: unknown) => loginSchema.parse(input))
+  .validator((input: unknown) => loginSchema.parse(input))
   .handler(async ({ data }) => {
     const expectedEmail = (process.env.ADMIN_EMAIL || "admin@brnnd.com").toLowerCase().trim();
     // Provided bcrypt hash with cost round 12: $2a$12$9nMvtmHq7wO7xEOvCdjgpuq4P8B6H04mYiehGO05o3neO/1t6z8xu
@@ -417,21 +417,21 @@ const projectSchema = z.object({
 });
 
 export const saveRealProjectFn = createServerFn({ method: "POST" })
-  .inputValidator((input: unknown) => projectSchema.parse(input))
+  .validator((input: unknown) => projectSchema.parse(input))
   .handler(async ({ data }) => {
     const saved = await saveRealProject(data as Project);
     return { success: true, project: saved };
   });
 
 export const deleteRealProjectFn = createServerFn({ method: "POST" })
-  .inputValidator((input: unknown) => z.object({ id: z.string() }).parse(input))
+  .validator((input: unknown) => z.object({ id: z.string() }).parse(input))
   .handler(async ({ data }) => {
     await deleteRealProject(data.id);
     return { success: true };
   });
 
 export const updateRealProjectStatusFn = createServerFn({ method: "POST" })
-  .inputValidator(
+  .validator(
     z.object({
       id: z.string(),
       status: z.enum(["discovery", "in_progress", "in_review", "completed", "on_hold"]),
@@ -479,21 +479,21 @@ const invoiceSchema = z.object({
 });
 
 export const saveRealInvoiceFn = createServerFn({ method: "POST" })
-  .inputValidator((input: unknown) => invoiceSchema.parse(input))
+  .validator((input: unknown) => invoiceSchema.parse(input))
   .handler(async ({ data }) => {
     const saved = await saveRealInvoice(data as Invoice);
     return { success: true, invoice: saved };
   });
 
 export const deleteRealInvoiceFn = createServerFn({ method: "POST" })
-  .inputValidator((input: unknown) => z.object({ id: z.string() }).parse(input))
+  .validator((input: unknown) => z.object({ id: z.string() }).parse(input))
   .handler(async ({ data }) => {
     await deleteRealInvoice(data.id);
     return { success: true };
   });
 
 export const updateRealLeadStatusFn = createServerFn({ method: "POST" })
-  .inputValidator(
+  .validator(
     z.object({
       id: z.string(),
       status: z.enum(["new", "contacted", "qualified", "converted", "closed"]),

@@ -21,8 +21,10 @@ import { Route as CookiesRouteImport } from './routes/cookies'
 import { Route as HowWeWorkRouteImport } from './routes/how-we-work'
 import { Route as InsightsRouteImport } from './routes/insights'
 import { Route as LogoDesignRouteImport } from './routes/logo-design'
+import { Route as OurProductsRouteImport } from './routes/our-products'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as ProcessRouteImport } from './routes/process'
+import { Route as ProductsRouteImport } from './routes/products'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as TalentNetworkRouteImport } from './routes/talent-network'
 import { Route as TermsRouteImport } from './routes/terms'
@@ -111,6 +113,11 @@ const LogoDesignRoute = LogoDesignRouteImport.update({
   path: '/logo-design',
   getParentRoute: () => rootRouteImport,
 } as any)
+const OurProductsRoute = OurProductsRouteImport.update({
+  id: '/our-products',
+  path: '/our-products',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PrivacyRoute = PrivacyRouteImport.update({
   id: '/privacy',
   path: '/privacy',
@@ -119,6 +126,11 @@ const PrivacyRoute = PrivacyRouteImport.update({
 const ProcessRoute = ProcessRouteImport.update({
   id: '/process',
   path: '/process',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProductsRoute = ProductsRouteImport.update({
+  id: '/products',
+  path: '/products',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
@@ -274,8 +286,10 @@ export interface FileRoutesByFullPath {
   '/how-we-work': typeof HowWeWorkRoute
   '/insights': typeof InsightsRoute
   '/logo-design': typeof LogoDesignRoute
+  '/our-products': typeof OurProductsRoute
   '/privacy': typeof PrivacyRoute
   '/process': typeof ProcessRoute
+  '/products': typeof ProductsRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/talent-network': typeof TalentNetworkRoute
   '/terms': typeof TermsRoute
@@ -317,8 +331,10 @@ export interface FileRoutesByTo {
   '/how-we-work': typeof HowWeWorkRoute
   '/insights': typeof InsightsRoute
   '/logo-design': typeof LogoDesignRoute
+  '/our-products': typeof OurProductsRoute
   '/privacy': typeof PrivacyRoute
   '/process': typeof ProcessRoute
+  '/products': typeof ProductsRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/talent-network': typeof TalentNetworkRoute
   '/terms': typeof TermsRoute
@@ -360,8 +376,10 @@ export interface FileRoutesById {
   '/how-we-work': typeof HowWeWorkRoute
   '/insights': typeof InsightsRoute
   '/logo-design': typeof LogoDesignRoute
+  '/our-products': typeof OurProductsRoute
   '/privacy': typeof PrivacyRoute
   '/process': typeof ProcessRoute
+  '/products': typeof ProductsRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/talent-network': typeof TalentNetworkRoute
   '/terms': typeof TermsRoute
@@ -405,8 +423,10 @@ export interface FileRouteTypes {
     | '/how-we-work'
     | '/insights'
     | '/logo-design'
+    | '/our-products'
     | '/privacy'
     | '/process'
+    | '/products'
     | '/sitemap.xml'
     | '/talent-network'
     | '/terms'
@@ -448,8 +468,10 @@ export interface FileRouteTypes {
     | '/how-we-work'
     | '/insights'
     | '/logo-design'
+    | '/our-products'
     | '/privacy'
     | '/process'
+    | '/products'
     | '/sitemap.xml'
     | '/talent-network'
     | '/terms'
@@ -490,8 +512,10 @@ export interface FileRouteTypes {
     | '/how-we-work'
     | '/insights'
     | '/logo-design'
+    | '/our-products'
     | '/privacy'
     | '/process'
+    | '/products'
     | '/sitemap.xml'
     | '/talent-network'
     | '/terms'
@@ -534,8 +558,10 @@ export interface RootRouteChildren {
   HowWeWorkRoute: typeof HowWeWorkRoute
   InsightsRoute: typeof InsightsRoute
   LogoDesignRoute: typeof LogoDesignRoute
+  OurProductsRoute: typeof OurProductsRoute
   PrivacyRoute: typeof PrivacyRoute
   ProcessRoute: typeof ProcessRoute
+  ProductsRoute: typeof ProductsRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   TalentNetworkRoute: typeof TalentNetworkRoute
   TermsRoute: typeof TermsRoute
@@ -649,6 +675,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LogoDesignRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/our-products': {
+      id: '/our-products'
+      path: '/our-products'
+      fullPath: '/our-products'
+      preLoaderRoute: typeof OurProductsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/privacy': {
       id: '/privacy'
       path: '/privacy'
@@ -661,6 +694,13 @@ declare module '@tanstack/react-router' {
       path: '/process'
       fullPath: '/process'
       preLoaderRoute: typeof ProcessRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/products': {
+      id: '/products'
+      path: '/products'
+      fullPath: '/products'
+      preLoaderRoute: typeof ProductsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/sitemap.xml': {
@@ -880,8 +920,10 @@ const rootRouteChildren: RootRouteChildren = {
   HowWeWorkRoute: HowWeWorkRoute,
   InsightsRoute: InsightsRoute,
   LogoDesignRoute: LogoDesignRoute,
+  OurProductsRoute: OurProductsRoute,
   PrivacyRoute: PrivacyRoute,
   ProcessRoute: ProcessRoute,
+  ProductsRoute: ProductsRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   TalentNetworkRoute: TalentNetworkRoute,
   TermsRoute: TermsRoute,

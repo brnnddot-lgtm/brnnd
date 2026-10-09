@@ -16,7 +16,7 @@ type IconName =
   | "doc" | "report" | "playbook"
   | "name" | "palette" | "deck";
 
-type MenuItem = { label: string; desc: string; badge?: string; icon: IconName; slug?: string; to?: string };
+type MenuItem = { label: string; desc: string; badge?: string; icon: IconName; slug?: string; to?: string; href?: string };
 
 type MenuSection = {
   title: string;
@@ -75,6 +75,58 @@ const nav: NavItem[] = [
               { label: "UI/UX design", desc: "Product and app experiences", icon: "frame", to: "/services/ui-ux" },
               { label: "Landing pages", desc: "High-intent pages that ship fast", icon: "target", to: "/services/landing-pages" },
               { label: "E-commerce", desc: "Digital flagships & high-converting stores", icon: "bag", to: "/services/ecommerce" },
+            ],
+          },
+        ],
+      },
+    ],
+  },
+  {
+    to: "/products",
+    label: "Products",
+    menu: [
+      {
+        sections: [
+          {
+            title: "Flagship Software",
+            variant: "solid",
+            items: [
+              {
+                label: "Zambic",
+                desc: "All-in-one operations hub, invoicing & client portals",
+                badge: "Live · v2.0",
+                icon: "spark",
+                href: "https://zambic.com",
+              },
+              {
+                label: "Ropimo",
+                desc: "The calm workspace for teams, tasks & documents",
+                badge: "Live · v2.4",
+                icon: "frame",
+                href: "https://ropimo.vercel.app",
+              },
+            ],
+          },
+        ],
+      },
+      {
+        sections: [
+          {
+            title: "Ecosystem & Case Studies",
+            variant: "accent",
+            items: [
+              {
+                label: "Our products overview",
+                desc: "Explore platforms incubated and engineered by BRNND",
+                icon: "monitor",
+                to: "/products",
+              },
+              {
+                label: "Zambic case study",
+                desc: "Read the digital flagship build breakdown",
+                icon: "case",
+                to: "/work/zambic",
+              },
             ],
           },
         ],
@@ -392,6 +444,100 @@ export function Header() {
                     </Link>
                   ))}
                 </div>
+              ) : hovered === "Products" ? (
+                /* Products Dropdown: Visual Cards for Zambic and Ropimo + Explore link */
+                <div className="space-y-6">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    {/* Zambic Card */}
+                    <a
+                      href="https://zambic.com"
+                      target="_blank"
+                      rel="noreferrer noopener"
+                      onClick={() => setHovered(null)}
+                      className="group block rounded-xl overflow-hidden focus:outline-none bg-stone-950/80 border border-white/10 hover:border-emerald-500/50 transition-all p-5 hover:bg-stone-900"
+                    >
+                      <div className="flex items-center justify-between mb-3.5">
+                        <div className="flex items-center gap-2">
+                          <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
+                          <span className="font-mono text-xs font-bold uppercase tracking-wider text-emerald-400">
+                            Operations Hub
+                          </span>
+                          <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-white/10 text-white/70">
+                            v2.0
+                          </span>
+                        </div>
+                        <span className="text-white/40 group-hover:text-emerald-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all text-sm font-bold">
+                          ↗
+                        </span>
+                      </div>
+                      <div className="relative aspect-[16/9] rounded-lg overflow-hidden bg-black/60 mb-3.5 border border-white/10">
+                        <img
+                          src="/brnnd-imgs/zambic_1.png"
+                          alt="Zambic Operations Workspace"
+                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                        />
+                      </div>
+                      <h4 className="text-base font-sans font-bold text-white group-hover:text-emerald-300 transition-colors">
+                        Zambic
+                      </h4>
+                      <p className="text-xs text-white/70 mt-1 line-clamp-2">
+                        Run your business effortlessly. Invoicing, branded client portals, bookings & AI workflows in one unified hub.
+                      </p>
+                    </a>
+
+                    {/* Ropimo Card */}
+                    <a
+                      href="https://ropimo.vercel.app"
+                      target="_blank"
+                      rel="noreferrer noopener"
+                      onClick={() => setHovered(null)}
+                      className="group block rounded-xl overflow-hidden focus:outline-none bg-stone-950/80 border border-white/10 hover:border-[#3B63F0]/50 transition-all p-5 hover:bg-stone-900"
+                    >
+                      <div className="flex items-center justify-between mb-3.5">
+                        <div className="flex items-center gap-2">
+                          <span className="h-2 w-2 rounded-full bg-[#3B63F0] animate-pulse" />
+                          <span className="font-mono text-xs font-bold uppercase tracking-wider text-[#93C5FD]">
+                            Team Workspace
+                          </span>
+                          <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-white/10 text-white/70">
+                            v2.4
+                          </span>
+                        </div>
+                        <span className="text-white/40 group-hover:text-[#93C5FD] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all text-sm font-bold">
+                          ↗
+                        </span>
+                      </div>
+                      <div className="relative aspect-[16/9] rounded-lg overflow-hidden bg-[#FAF9F6] mb-3.5 border border-white/10 flex items-center justify-center p-6">
+                        <img
+                          src="/brnnd-imgs/ropimo-logo.png"
+                          alt="Ropimo Workspace Logo"
+                          className="max-h-12 w-auto object-contain group-hover:scale-105 transition-transform duration-500"
+                        />
+                      </div>
+                      <h4 className="text-base font-sans font-bold text-white group-hover:text-[#93C5FD] transition-colors">
+                        Ropimo
+                      </h4>
+                      <p className="text-xs text-white/70 mt-1 line-clamp-2">
+                        The calm workspace for teams. Unified sprint velocity, campaign pipelines, ATS loops & docs with zero app-switching.
+                      </p>
+                    </a>
+                  </div>
+
+                  {/* Bottom Footer in Products Mega Menu */}
+                  <div className="flex items-center justify-between pt-4 border-t border-white/10 text-xs font-medium">
+                    <span className="text-white/50">
+                      Platforms incubated, designed & engineered by BRNND
+                    </span>
+                    <Link
+                      to="/products"
+                      onClick={() => setHovered(null)}
+                      className="inline-flex items-center gap-1.5 text-brand-lime hover:underline font-semibold"
+                    >
+                      <span>Explore all products & specifications</span>
+                      <span>→</span>
+                    </Link>
+                  </div>
+                </div>
               ) : (
                 /* Services & Resources Dropdown: Superside Pill Headers and Clean Divided Rows */
                 <div className={`grid gap-8 ${activeMenu.length === 3 ? "grid-cols-3" : "grid-cols-2"}`}>
@@ -429,7 +575,35 @@ export function Header() {
                               {section.items.map((it) => {
                                 const parentTo = nav.find((n) => n.menu === activeMenu)?.to ?? "/";
                                 const target = it.to ?? parentTo;
-                                return (
+                                return it.href ? (
+                                  <a
+                                    key={it.label}
+                                    href={it.href}
+                                    target="_blank"
+                                    rel="noreferrer noopener"
+                                    onClick={() => setHovered(null)}
+                                    className="group flex items-center justify-between py-3 border-b border-white/10 last:border-b-0 transition-all duration-200 px-1 rounded-lg hover:bg-white/[0.06]"
+                                  >
+                                    <div className="min-w-0 flex-1 pr-3">
+                                      <div className="flex items-center gap-2">
+                                        <span className="text-[14px] font-medium transition-colors text-white group-hover:text-brand-lime">
+                                          {it.label}
+                                        </span>
+                                        {it.badge && (
+                                          <span className="text-[10px] font-sans font-semibold uppercase tracking-wide px-1.5 py-0.5 rounded-full bg-brand-lime/20 text-brand-lime">
+                                            {it.badge}
+                                          </span>
+                                        )}
+                                      </div>
+                                      <p className="text-[12px] mt-0.5 line-clamp-1 text-white/60">
+                                        {it.desc}
+                                      </p>
+                                    </div>
+                                    <div className="w-7 h-7 rounded-md flex items-center justify-center shrink-0 opacity-70 group-hover:opacity-100 transition-all text-white/60 group-hover:text-brand-lime font-bold">
+                                      ↗
+                                    </div>
+                                  </a>
+                                ) : (
                                   <Link
                                     key={it.label}
                                     to={target}
@@ -556,7 +730,35 @@ export function Header() {
                               <div className="flex flex-col divide-y divide-[#ECEAE3]">
                                 {section.items.map((it) => {
                                   const target = it.to ?? n.to;
-                                  return (
+                                  return it.href ? (
+                                    <a
+                                      key={it.label}
+                                      href={it.href}
+                                      target="_blank"
+                                      rel="noreferrer noopener"
+                                      onClick={() => setOpen(false)}
+                                      className="group flex items-center justify-between py-3.5 transition-colors"
+                                    >
+                                      <div className="flex-1 pr-3">
+                                        <div className="flex items-center gap-2">
+                                          <span className="text-[15px] font-sans font-bold text-stone-900 group-hover:text-accent transition-colors">
+                                            {it.label}
+                                          </span>
+                                          {it.badge && (
+                                            <span className="text-[10px] font-sans font-bold uppercase tracking-wider px-1.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800">
+                                              {it.badge}
+                                            </span>
+                                          )}
+                                        </div>
+                                        <div className="text-[12.5px] font-sans font-normal text-stone-500 mt-0.5">
+                                          {it.desc}
+                                        </div>
+                                      </div>
+                                      <div className="w-7 h-7 rounded-full border border-stone-300 flex items-center justify-center shrink-0 text-stone-500 group-hover:text-stone-900 group-hover:border-stone-500 transition-colors font-bold text-xs">
+                                        ↗
+                                      </div>
+                                    </a>
+                                  ) : (
                                     <Link
                                       key={it.label}
                                       to={target}
